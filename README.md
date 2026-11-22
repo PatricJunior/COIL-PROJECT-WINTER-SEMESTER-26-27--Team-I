@@ -4,108 +4,192 @@
 
 This project is part of the course **English for Computer Scientists** at Bochum University of Applied Sciences during the winter semester 2026/2027.
 
-As part of the **Collaborative Online International Learning (COIL)** program, students from Germany and Poland work together on an international software development project.
+As part of the **Collaborative Online International Learning (COIL)** program, students from Germany and Poland are working together to develop a computer game.
 
-Our team consists of four students from **Bochum University of Applied Sciences (Germany)** and **Adam Mickiewicz University (Poland)**.
+Our team decided to create a **chess game using Python and Pygame**.
 
-The main objective of this project is to develop a computer game while improving our programming, communication, teamwork, and English language skills.
-
-After discussing different ideas, our team decided to develop a **chess game using Python and Pygame**.
+The project aims to improve our programming skills, teamwork, problem-solving abilities, and communication in English.
 
 ## 🎯 Project Objectives
 
-Our main goals are:
+Our main objectives are to:
 
-- Develop a functional chess game using Python.
-- Create a graphical user interface with Pygame.
-- Implement the basic rules and movements of chess pieces.
-- Allow two players to play against each other on the same computer.
-- Improve our programming and problem-solving skills.
-- Gain practical experience in international teamwork.
-- Practice communicating in English throughout the project.
-- Learn how to collaborate using Git and GitHub.
+- Develop a functional chess game in Python.
+- Create a graphical user interface using Pygame.
+- Implement the official movement rules for chess pieces.
+- Allow two players to play against each other locally.
+- Practice software development with Git and GitHub.
+- Improve international teamwork and communication skills.
 
 ## 🛠️ Technologies
 
-We plan to use the following technologies:
-
 | Technology | Purpose |
 |---|---|
-| Python | Main programming language |
-| Pygame | Game development and graphical interface |
+| Python 3.14 | Programming language |
+| Pygame Community Edition 2.5.8 | Game graphics and interface |
 | Git | Version control |
-| GitHub | Code sharing and team collaboration |
+| GitHub | Team collaboration and source code management |
 | Visual Studio Code | Development environment |
 
-## 👥 Team Members
+## 👥 Team Members and Responsibilities
 
-Our international team consists of four students from two universities.
+### 🇩🇪 Bochum University of Applied Sciences
 
-### 🇩🇪 Bochum University of Applied Sciences – Germany
+**Patric Junior Souop Tchinda Kouam – Part A: Chessboard and Pieces**
+- Create the 8×8 chessboard.
+- Load and display the chess piece images.
+- Set the initial positions of all pieces.
 
-- **Patric Junior Souop Tchinda Kouam**
-- **Taha Kalem**
+**Taha Kalem – Part B: Game Logic and Coordination**
+- Implement player turns.
+- Connect piece movements with the game rules.
+- Support the integration of game components.
 
-### 🇵🇱 Adam Mickiewicz University – Poland
+### 🇵🇱 Adam Mickiewicz University
 
-- **Szymon Kowalski**
-- **Konrad Kleinszmidt**
+**Szymon Kowalski – Part C: Chess Rules**
+- Implement legal piece movements.
+- Prevent illegal moves.
+- Implement check and checkmate detection.
 
-## ♟️ Planned Game Features
+**Konrad Kleinszmidt – Part D: User Interface and Testing**
+- Implement mouse interactions.
+- Highlight selected pieces and possible moves.
+- Add a restart function.
+- Test the game and report bugs.
 
-Our chess game is planned to include:
+Although we have individual responsibilities, we work together and support each other throughout development.
 
-- An 8 × 8 chessboard.
-- All standard chess pieces.
-- Two-player gameplay.
-- Alternating turns between White and Black.
-- Legal chess piece movements.
-- Detection of check and checkmate.
-- A graphical interface using Pygame.
-- Mouse-based interaction with the chessboard.
+## 📁 Project Structure
 
-These features represent our development goals and will be implemented step by step.
+```text
+COIL-Chess-Game/
+│
+├── main.py
+├── board.py
+├── pieces.py
+├── README.md
+├── requirements.txt
+│
+└── assets/
+    └── pieces/
+        ├── white-king.png
+        ├── white-queen.png
+        ├── white-rook.png
+        ├── white-bishop.png
+        ├── white-knight.png
+        ├── white-pawn.png
+        ├── black-king.png
+        ├── black-queen.png
+        ├── black-rook.png
+        ├── black-bishop.png
+        ├── black-knight.png
+        └── black-pawn.png
+```
 
-## 🤝 Team Collaboration
+Additional modules will be added as the project develops.
 
-Since our team members study at different universities and live in different countries, communication and coordination are important parts of our project.
+## ♟️ Current Development Status
 
-We plan to:
+**Status: In Development**
 
-- Organize regular online meetings.
-- Discuss progress and technical challenges.
-- Divide programming tasks among team members.
-- Use GitHub to share and manage our source code.
-- Support each other during development.
-- Communicate mainly in English.
+### ✅ Completed – Part A: Chessboard and Pieces
 
-## 🚀 Project Status
+The first version of the chessboard has been successfully implemented and published on GitHub.
 
-**Current status:** In development
+Completed features:
 
-The project is being developed during the winter semester 2026/2027.
+- An 8×8 chessboard with alternating light and dark squares.
+- A graphical game window created with Pygame.
+- All 32 chess pieces displayed using PNG images.
+- Correct starting positions for White and Black.
+- Separate Python modules for the chessboard and piece rendering.
 
-More information about the implementation, installation, and gameplay will be added as development progresses.
+The game currently displays the initial chess position. Piece movement and game rules are not yet implemented.
+
+### 🚧 Planned Features
+
+- Player turns (White and Black).
+- Mouse-based piece selection and movement.
+- Legal move validation.
+- Check and checkmate detection.
+- Visual highlighting of selected pieces.
+- Restart functionality.
+- Integration and testing of all components.
+
+## 🚀 Installation and Running the Game
+
+### 1. Requirements
+
+- Python 3.14
+- Pygame Community Edition
+
+### 2. Clone the Repository
+
+```bash
+git clone <repository-url>
+cd <repository-folder>
+```
+
+Replace the placeholders with the repository URL and local folder name.
+
+### 3. Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+The `requirements.txt` file should contain:
+
+```text
+pygame-ce>=2.5.8,<3
+```
+
+### 4. Run the Game
+
+```bash
+python main.py
+```
+
+A Pygame window should open and display the chessboard with all pieces in their starting positions.
+
+## 🤝 Collaboration and Version Control
+
+We use GitHub to manage our source code and collaborate during development.
+
+Our workflow includes:
+
+- Working on assigned game components.
+- Sharing code updates through GitHub.
+- Reviewing and testing new features.
+- Discussing technical challenges during team meetings.
+- Integrating individual contributions into the complete game.
+
+## 📈 Development Progress
+
+| Phase | Description | Status |
+|---|---|---|
+| 1 | Project planning and technology selection | Completed |
+| 2 | Task distribution and GitHub setup | Completed |
+| 3 | Chessboard and initial piece positions | Completed |
+| 4 | Game logic and player turns | Planned |
+| 5 | Chess rules and legal moves | Planned |
+| 6 | User interface and interactions | Planned |
+| 7 | Integration and testing | Planned |
 
 ## 🎓 Learning Outcomes
 
-Through this project, we aim to improve both our technical and interpersonal skills.
+Through this international project, we aim to improve:
 
-**Technical skills:**
-- Python programming
-- Game development with Pygame
-- Software design and debugging
-- Version control with Git and GitHub
-
-**Soft skills:**
-- International teamwork
-- English communication
-- Project planning and organization
-- Problem-solving
-- Time management
+- Python programming and game development.
+- Software design and debugging.
+- Version control with Git and GitHub.
+- International teamwork and project management.
+- Communication in English.
+- Collaborative problem-solving.
 
 ---
 
-**COIL Project | Winter Semester 2026/2027 | Team I**
+**Team I | COIL Project | Winter Semester 2026/2027**
 
 *Bochum University of Applied Sciences 🇩🇪 × Adam Mickiewicz University 🇵🇱*
