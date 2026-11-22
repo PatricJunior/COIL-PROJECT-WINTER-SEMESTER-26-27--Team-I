@@ -1,2 +1,9 @@
-pygame
-pytest
+# COIL Chess Game - Team I
+# Winter Semester 2026/2027
+
+# Required Python version: 3.14.x
+# Recommended Python version: 3.14.3
+
+# Pygame Community Edition
+# Used for chessboard rendering, chess pieces, and game interactions.
+pygame-ce==2.5.8
