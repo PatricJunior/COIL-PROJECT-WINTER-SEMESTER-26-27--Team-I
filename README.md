@@ -89,6 +89,25 @@ COIL-Chess-Game/
 
 Additional modules will be added as the project develops.
 
+## 🎨 Chess Piece Images – Credits and License
+
+The chess piece images used in this project were downloaded from [Green Chess](https://greenchess.net/info.php?item=downloads).
+
+According to the Green Chess website, these images are available for free use, redistribution, and modification under Creative Commons Attribution and ShareAlike conditions.
+
+The standard chess piece images are based on chess graphics from Wikipedia, with modifications provided by Green Chess.
+
+**Image credits:**
+- **Source:** [Green Chess – Download Images](https://greenchess.net/info.php?item=downloads)
+- **Original artwork:** Wikipedia chess piece contributors
+- **Adaptations:** Green Chess
+- **License conditions:** Creative Commons – Attribution and ShareAlike
+- **Usage in this project:** Chess piece graphics displayed using Python and Pygame
+
+We acknowledge and thank the original creators and Green Chess for making these resources available.
+
+The chess piece images retain their original licensing conditions, independently of the source code of this project.
+
 ## ♟️ Current Development Status
 
 **Status: In Development**
