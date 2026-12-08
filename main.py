@@ -1,5 +1,6 @@
 import pygame
-from board import Board, BOARD_SIZE
+from game import Game
+from board import BOARD_SIZE
 from pieces import Pieces
 from ui import UI
 
@@ -10,15 +11,15 @@ pygame.display.set_caption("COIL Chess Game - Team I")
 
 clock = pygame.time.Clock()
 
-board = Board()
+game = Game()
 pieces = Pieces()
 ui = UI()
 
 
 def restart_game():
-    """Reset the board state and clear all UI selections."""
-    global board
-    board = Board()
+    """Start a new game and clear all UI selections."""
+    global game
+    game = Game()
     ui.clear_selection()
     print("Game restarted!")
 
@@ -41,39 +42,31 @@ while running:
 
             if clicked_square is not None:
                 row, col = clicked_square
-                clicked_piece = board.board[row][col]
 
                 # 1. Clicking the already selected square deselects it
                 if ui.selected_square == clicked_square:
                     ui.clear_selection()
 
-                # 2. Clicking a highlighted valid move executes the move
+                # 2. Clicking a highlighted valid move executes the move and switches turns
                 elif clicked_square in ui.valid_moves and ui.selected_square is not None:
-                    src_row, src_col = ui.selected_square
-                    # TODO (Part B/C): Replace with move execution and turn switching from game.py
-                    board.board[row][col] = board.board[src_row][src_col]
-                    board.board[src_row][src_col] = None
+                    game.move_piece(ui.selected_square, clicked_square)
                     ui.clear_selection()
 
-                # 3. Clicking a piece selects it and displays valid moves
-                elif clicked_piece is not None:
+                # 3. Clicking your own piece selects it and displays valid moves
+                elif game.is_own_piece(row, col):
                     ui.selected_square = clicked_square
-                    # TODO (Part C): Connect to rules.get_valid_moves(board.board, row, col)
-                    # Temporary placeholder: highlights adjacent squares for UI testing
-                    ui.valid_moves = [
-                        (r, c) for r in range(max(0, row - 1), min(8, row + 2))
-                        for c in range(max(0, col - 1), min(8, col + 2))
-                        if (r, c) != (row, col)
-                    ]
+                    ui.valid_moves = game.get_valid_moves(row, col)
 
-                # 4. Clicking an empty square with no valid move clears the selection
+                # 4. Anything else clears the selection
                 else:
                     ui.clear_selection()
 
     # Render frame (order matters: board -> highlights -> pieces)
-    board.draw(screen)
-    ui.draw_highlights(screen, board.board)
-    pieces.draw(screen, board.board)
+    game.board.draw(screen)
+    ui.draw_highlights(screen, game.board.board)
+    pieces.draw(screen, game.board.board)
+
+    pygame.display.set_caption(f"COIL Chess Game - Team I | {game.current_player} to move")
 
     pygame.display.flip()
     clock.tick(60)
