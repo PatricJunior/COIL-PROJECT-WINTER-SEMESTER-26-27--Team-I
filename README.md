@@ -191,7 +191,7 @@ Our workflow includes:
 | 1 | Project planning and technology selection | Completed |
 | 2 | Task distribution and GitHub setup | Completed |
 | 3 | Chessboard and initial piece positions | Completed |
-| 4 | Game logic and player turns | Planned |
+| 4 | Game logic and player turns | Completed |
 | 5 | Chess rules and legal moves | Planned |
 | 6 | User interface and interactions | Planned |
 | 7 | Integration and testing | Planned |
