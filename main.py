@@ -10,6 +10,8 @@ screen = pygame.display.set_mode((BOARD_SIZE, BOARD_SIZE))
 pygame.display.set_caption("COIL Chess Game - Team I")
 
 clock = pygame.time.Clock()
+font_big = pygame.font.Font(None, 64)
+font_small = pygame.font.Font(None, 32)
 
 game = Game()
 pieces = Pieces()
@@ -24,6 +26,19 @@ def restart_game():
     print("Game restarted!")
 
 
+def draw_game_over(screen, message):
+    """Darken the board and show the result in the middle of the window."""
+    overlay = pygame.Surface((BOARD_SIZE, BOARD_SIZE), pygame.SRCALPHA)
+    overlay.fill((0, 0, 0, 150))
+    screen.blit(overlay, (0, 0))
+
+    title = font_big.render(message, True, (255, 255, 255))
+    hint = font_small.render("Press R to play again", True, (220, 220, 220))
+    center = BOARD_SIZE // 2
+    screen.blit(title, title.get_rect(center=(center, center - 20)))
+    screen.blit(hint, hint.get_rect(center=(center, center + 30)))
+
+
 running = True
 
 while running:
@@ -36,8 +51,8 @@ while running:
             if event.key == pygame.K_r:
                 restart_game()
 
-        # Handle left mouse button clicks
-        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+        # Handle left mouse button clicks (ignored once the game is over)
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and not game.is_over():
             clicked_square = ui.get_square_from_mouse(event.pos)
 
             if clicked_square is not None:
@@ -61,12 +76,15 @@ while running:
                 else:
                     ui.clear_selection()
 
-    # Render frame (order matters: board -> highlights -> pieces)
+    # Render frame (order matters: board -> highlights -> pieces -> game over)
     game.board.draw(screen)
     ui.draw_highlights(screen, game.board.board)
     pieces.draw(screen, game.board.board)
 
-    pygame.display.set_caption(f"COIL Chess Game - Team I | {game.current_player} to move")
+    if game.is_over():
+        draw_game_over(screen, game.get_status_text())
+
+    pygame.display.set_caption(f"COIL Chess Game - Team I | {game.get_status_text()}")
 
     pygame.display.flip()
     clock.tick(60)
