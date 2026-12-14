@@ -68,6 +68,9 @@ COIL-Chess-Game/
 ├── main.py
 ├── board.py
 ├── pieces.py
+├── game.py
+├── rules.py
+├── ui.py
 ├── README.md
 ├── requirements.txt
 │
@@ -87,7 +90,14 @@ COIL-Chess-Game/
         └── black-pawn.png
 ```
 
-Additional modules will be added as the project develops.
+### Module Overview
+
+- `main.py` – Application entry point, Pygame event loop, rendering pipeline, game-over overlay, and restart handling (`R` key).
+- `board.py` – Board constants, 8×8 board matrix initialization, and chessboard rendering.
+- `pieces.py` – Loads, scales, and draws the chess piece PNG sprites.
+- `game.py` – Manages game state, player turns, castling rights, en passant state, and status updates.
+- `rules.py` – Implements legal move calculation, check/checkmate/stalemate detection, castling, en passant, and pawn promotion.
+- `ui.py` – Translates mouse clicks to board coordinates and renders selection, valid move, and capture highlights.
 
 ## 🎨 Chess Piece Images – Credits and License
 
@@ -110,31 +120,36 @@ The chess piece images retain their original licensing conditions, independently
 
 ## ♟️ Current Development Status
 
-**Status: In Development**
+**Status: Core Game Implemented (Parts A–D Completed)**
+
+All planned core components have been implemented and integrated into a playable local two-player chess game.
 
 ### ✅ Completed – Part A: Chessboard and Pieces
 
-The first version of the chessboard has been successfully implemented and published on GitHub.
-
-Completed features:
-
-- An 8×8 chessboard with alternating light and dark squares.
-- A graphical game window created with Pygame.
-- All 32 chess pieces displayed using PNG images.
+- An 8×8 chessboard with alternating light and dark squares (`board.py`).
+- A graphical game window (`640×640`) created with Pygame (`main.py`).
+- All 32 chess pieces loaded and displayed using scaled PNG images (`pieces.py`).
 - Correct starting positions for White and Black.
-- Separate Python modules for the chessboard and piece rendering.
 
-The game currently displays the initial chess position. Piece movement and game rules are not yet implemented.
+### ✅ Completed – Part B: Game Logic and Coordination
 
-### 🚧 Planned Features
+- Alternating player turns starting with White (`game.py`).
+- Tracking of castling rights and temporary en passant target squares (`game.py`).
+- Coordination of board state, move execution, and game status (`playing`, `check`, `checkmate`, `stalemate`).
 
-- Player turns (White and Black).
-- Mouse-based piece selection and movement.
-- Legal move validation.
-- Check and checkmate detection.
-- Visual highlighting of selected pieces.
-- Restart functionality.
-- Integration and testing of all components.
+### ✅ Completed – Part C: Chess Rules
+
+- Legal movement rules for all pieces (pawn, rook, knight, bishop, queen, king) in `rules.py`.
+- Prevention of illegal moves that would leave the player's own king in check.
+- Special rules: kingside and queenside castling, en passant captures, and automatic pawn promotion to a queen.
+- Check, checkmate, and stalemate detection.
+
+### ✅ Completed – Part D: User Interface and Controls
+
+- Mouse-based piece selection, deselection, and move execution (`ui.py`, `main.py`).
+- Visual square highlights for the selected piece (yellow), valid destination squares (green), and captures (red).
+- Dynamic window title displaying the current turn or check/game-over status.
+- Game-over overlay for checkmate and stalemate, plus instant game restart by pressing `R`.
 
 ## 🚀 Installation and Running the Game
 
@@ -158,10 +173,10 @@ Replace the placeholders with the repository URL and local folder name.
 python -m pip install -r requirements.txt
 ```
 
-The `requirements.txt` file should contain:
+The `requirements.txt` file pins:
 
 ```text
-pygame-ce>=2.5.8,<3
+pygame-ce==2.5.8
 ```
 
 ### 4. Run the Game
@@ -170,7 +185,7 @@ pygame-ce>=2.5.8,<3
 python main.py
 ```
 
-A Pygame window should open and display the chessboard with all pieces in their starting positions.
+A Pygame window (`640×640`) will open and display the chessboard with all pieces in their starting positions. Click a piece to highlight its legal moves, click a highlighted square to move, and press `R` at any time to restart the game.
 
 ## 🤝 Collaboration and Version Control
 
@@ -192,9 +207,9 @@ Our workflow includes:
 | 2 | Task distribution and GitHub setup | Completed |
 | 3 | Chessboard and initial piece positions | Completed |
 | 4 | Game logic and player turns | Completed |
-| 5 | Chess rules and legal moves | Planned |
-| 6 | User interface and interactions | Planned |
-| 7 | Integration and testing | Planned |
+| 5 | Chess rules and legal moves | Completed |
+| 6 | User interface and interactions | Completed |
+| 7 | Integration and testing | Completed |
 
 ## 🎓 Learning Outcomes
 
