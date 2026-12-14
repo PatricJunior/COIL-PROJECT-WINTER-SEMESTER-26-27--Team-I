@@ -74,20 +74,28 @@ COIL-Chess-Game/
 ├── README.md
 ├── requirements.txt
 │
+├── tests/
+│   ├── test_game.py
+│   └── test_rules.py
+│
 └── assets/
-    └── pieces/
-        ├── white-king.png
-        ├── white-queen.png
-        ├── white-rook.png
-        ├── white-bishop.png
-        ├── white-knight.png
-        ├── white-pawn.png
-        ├── black-king.png
-        ├── black-queen.png
-        ├── black-rook.png
-        ├── black-bishop.png
-        ├── black-knight.png
-        └── black-pawn.png
+    ├── pieces/
+    │   ├── white-king.png
+    │   ├── white-queen.png
+    │   ├── white-rook.png
+    │   ├── white-bishop.png
+    │   ├── white-knight.png
+    │   ├── white-pawn.png
+    │   ├── black-king.png
+    │   ├── black-queen.png
+    │   ├── black-rook.png
+    │   ├── black-bishop.png
+    │   ├── black-knight.png
+    │   └── black-pawn.png
+    └── screenshots/
+        ├── start-board.png
+        ├── valid-moves.png
+        └── checkmate.png
 ```
 
 ### Module Overview
@@ -98,6 +106,7 @@ COIL-Chess-Game/
 - `game.py` – Manages game state, player turns, castling rights, en passant state, and status updates.
 - `rules.py` – Implements legal move calculation, check/checkmate/stalemate detection, castling, en passant, and pawn promotion.
 - `ui.py` – Translates mouse clicks to board coordinates and renders selection, valid move, and capture highlights.
+- `tests/` – Automated unit tests (`unittest`) covering `rules.py` and `game.py`.
 
 ## 🎨 Chess Piece Images – Credits and License
 
@@ -117,6 +126,12 @@ The standard chess piece images are based on chess graphics from Wikipedia, with
 We acknowledge and thank the original creators and Green Chess for making these resources available.
 
 The chess piece images retain their original licensing conditions, independently of the source code of this project.
+
+## 📸 Screenshots
+
+| Starting Position | Move & Capture Highlights | Checkmate Overlay |
+|---|---|---|
+| ![Starting board](assets/screenshots/start-board.png) | ![Valid move and capture highlights](assets/screenshots/valid-moves.png) | ![Checkmate game-over overlay](assets/screenshots/checkmate.png) |
 
 ## ♟️ Current Development Status
 
@@ -161,11 +176,9 @@ All planned core components have been implemented and integrated into a playable
 ### 2. Clone the Repository
 
 ```bash
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/PatricJunior/COIL-PROJECT-WINTER-SEMESTER-26-27--Team-I.git
+cd COIL-PROJECT-WINTER-SEMESTER-26-27--Team-I
 ```
-
-Replace the placeholders with the repository URL and local folder name.
 
 ### 3. Install Dependencies
 
@@ -186,6 +199,20 @@ python main.py
 ```
 
 A Pygame window (`640×640`) will open and display the chessboard with all pieces in their starting positions. Click a piece to highlight its legal moves, click a highlighted square to move, and press `R` at any time to restart the game.
+
+### 5. Run Automated Tests
+
+Unit tests for `rules.py` and `game.py` are located in `tests/` and use Python's built-in `unittest` module:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## ⚠️ Known Limitations
+
+- **Automatic Pawn Promotion:** Pawns reaching the opposite back rank automatically promote to a queen (no selection menu for rook, bishop, or knight).
+- **Additional Draw Rules:** Draws are currently detected via stalemate only; the 50-move rule, threefold repetition, and insufficient material are not implemented.
+- **En Passant Highlight Color:** En passant target squares are highlighted in green instead of red because the destination square itself is empty prior to the capture.
 
 ## 🤝 Collaboration and Version Control
 
